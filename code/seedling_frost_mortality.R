@@ -76,7 +76,7 @@ status_plot <- ggplot(summary_ci_dead, aes(x = year, y = n/360, fill = mort_cold
   geom_bar(stat = "identity", position = "stack") +
   facet_wrap(~site, ncol=5) +
   scale_fill_manual(values = c("dead" = "black", "cold injury" = "deepskyblue")) +
-  labs(x = "Year", y = "Mortality", fill = "Status") +
+  labs(x = "Year", y = "Combined probability of\nmortality and frost injury", fill = "Status") +
   theme_minimal() +
   theme(strip.text.x = element_text(size = 12),
         axis.text=element_text(size=12),
@@ -279,7 +279,7 @@ temp_dead <- ggplot(gge_light_temp, aes(x = x, y = predicted)) +
   geom_ribbon(aes(ymin = conf.low, ymax = conf.high), alpha = 0.2, color = NA) +
   labs(
     x = "Temperature (in °C)",
-    y = "Probability of mortality and frost injury") +
+    y = "Combined probability of\nmortality and frost injury") +
   theme_minimal()+ 
   theme(strip.text.x = element_text(size = 12),
         axis.text=element_text(size=12),
@@ -334,7 +334,7 @@ frost_dead <- ggplot(gge_light_frost, aes(x = x, y = predicted)) +
 
 pred_mort <- ggarrange(temp_dead, prec_dead, frost_dead, nrow=1, ncol=3, common.legend = T,
           legend="bottom", labels=c("b", "c", "d"), label.x = 0.1,
-          label.y = 1.05, widths=c(1.07,1,1))
+          label.y = 1.05, widths=c(1.24,1,1))
 
 frost_dead_plot <- ggarrange(ggarrange(status_plot, labels=c("a"), label.x = 0.04), pred_mort, 
           nrow=2, ncol=1,
