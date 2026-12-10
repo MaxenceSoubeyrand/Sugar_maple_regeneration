@@ -40,8 +40,8 @@ Run `climate_figure2_figS1.R` first: it creates the climate files (`clim_germina
 | `germination_models.R` | Germination models (binomial GLMM) and model selection | Figures 3 and 4, SI figures |
 | `height_growth_models.R` | Height growth models (linear mixed model) and model selection | Figures 6 and 7, SI figure |
 | `mortality_frost_injury_models.R` | Mortality and frost injury models (binomial GLMM) and model selection | Figure 5, SI figure |
-| `study_area_map.R` | Map of the study sites and bioclimatic domains | `figures/map.png`, `figures/map.pdf` |
-| `long_term_temperature_plot.R` | Mean temperature 1980-2018 and experimental period | `figures/Temperature_1980-2018.png` |
+| `study_area_map.R` | Map of the study sites and bioclimatic domains |Map of the figure 1 |
+| `long_term_temperature_plot.R` | Mean temperature 1980-2018 and experimental period | Figure S1 |
  
 ## Input data
  
