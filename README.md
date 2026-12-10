@@ -4,7 +4,7 @@ This repository contains the R code and data to retrieve the results and graphs 
  
 ## Citation
  
-Soubeyrand M., Beekharry A., Brice M-H., Gennaretti F., Grondin P., Bergeron Y. (2025). Late frosts constrain sugar maple regeneration at its northern range limit, while light mitigates harsh climatic conditions. Submitted in Journal of Vegetation Science
+Soubeyrand M., Beekharry A., Brice M-H., Gennaretti F., Grondin P., Bergeron Y. (2027). Late frosts constrain sugar maple regeneration at its northern range limit, while light mitigates harsh climatic conditions. Submitted in Journal of Vegetation Science
  
 Please cite this article for any work that re-uses this code.
  
@@ -45,14 +45,18 @@ Run `climate_figure2_figS1.R` first: it creates the climate files (`clim_germina
  
 ## Input data
  
-| File (in `data/`) | Used by | Description |
-|-------------------|---------|-------------|
+| File or folder (in `data/`) | Used by | Description |
+|-----------------------------|---------|-------------|
 | `germination.xlsx` | germination_models.R | Germination counts (out of 100 seeds per plot) |
 | `height.xlsx` | height_growth_models.R, mortality_frost_injury_models.R | Seedling heights 2005-2007 (codes: `c` = cold injury, `d`/`m` = dead) |
-| `temperature/temperature.rds` | climate_figure2_figS1.R | Observed temperature from field loggers |
-| `era5/temperature.csv`, `era5/precip.csv` | climate_figure2_figS1.R | ERA5 hourly temperature (K) and precipitation (m) |
-| `monthly climate data 1980-2018.csv` | long_term_temperature_plot.R | Monthly mean temperature, 1980-2018 |
-| `map/dom_bio/dom_bio.shp`, `map/quebec/quebec.shp`, `map/ERS_northern_boundary.shp` | study_area_map.R | Bioclimatic domains, Quebec boundary, northern limit of the sugar maple range |
+| `temperature.rds` | climate_figure2_figS1.R | Observed temperature from field loggers |
+| `temperature_era5.csv` | climate_figure2_figS1.R | ERA5 hourly temperature (K) |
+| `precipitation_era5.csv` | climate_figure2_figS1.R | ERA5 hourly precipitation (m) |
+| `monthly_climate_1980-2018.csv` | long_term_temperature_plot.R | Monthly mean temperature, 1980-2018 |
+| `dom_bio/` | study_area_map.R | Shapefile of the Quebec bioclimatic domains (`dom_bio.shp`) |
+| `quebec/` | study_area_map.R | Shapefile of the Quebec boundary (`quebec.shp`) |
+| `limite_ERS/` | study_area_map.R | Shapefile of the northern limit of the sugar maple range (`ERS_northern_boundary.shp`) |
+| `clim_germination.rds`, `clim_growth.rds` | germination_models.R, height_growth_models.R, mortality_frost_injury_models.R | Seasonal climate variables, **generated** by `climate_figure2_figS1.R` |
  
 ## R packages required
  
@@ -63,4 +67,3 @@ Run `climate_figure2_figS1.R` first: it creates the climate files (`clim_germina
 * the lme4, lmerTest, car, AICcmodavg and MuMIn packages to model germination, height growth and mortality, and to select models;
 * the ggeffects, DHARMa and binom packages for model predictions, diagnostics and confidence intervals;
 * the ggpubr and cowplot packages working with the ggplot2 package to display results.
- 
